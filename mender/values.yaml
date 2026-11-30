@@ -158,7 +158,7 @@ mongodb:
   enabled: true
   image:
     repository: mongo
-    tag: "8.0.28"
+    tag: "8.0.38"
     pullPolicy: IfNotPresent
   imagePullSecrets: []
   # - name: secret1
@@ -230,7 +230,7 @@ api_gateway:
   image:
     registry: docker.io
     repository: traefik
-    tag: v3.7.19
+    tag: v3.8.0
     imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   replicas: 1
@@ -891,6 +891,7 @@ useradm:
   enabled: true
   podAnnotations: {}
   automigrate: false
+  insecure_disable_email_verification: false
   replicas: 1
   resources:
     limits:

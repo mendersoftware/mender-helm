@@ -1,4 +1,29 @@
 ---
+## mender-8.6.0 - 2026-11-30
+
+
+### New features
+
+- Add useradm.insecure_disable_email_verification ([8008866](https://github.com/mendersoftware/mender-helm/commit/8008866f100f6b6ee3d2119c4f4985fb476dac4e)) by @oldgiova
+- Enable iot-manager audit logging ([ME-743](https://northerntech.atlassian.net/browse/ME-743)) ([93f1631](https://github.com/mendersoftware/mender-helm/commit/93f16319e6a9bbddd1b0cc675a2cea875e422d81)) by @frodeha
+
+### Bug fixes
+
+- Keep generated useradm and device-auth keys on upgrade ([f1641e8](https://github.com/mendersoftware/mender-helm/commit/f1641e86c46296510616ea087a17cb38d078bc01)) by @oldgiova
+- Bump built-in MongoDB to 8.0.38 ([5f58f4d](https://github.com/mendersoftware/mender-helm/commit/5f58f4d43ea504a030ecfeda6618e101e159dc4e)) by @oldgiova
+
+### Dependency updates
+
+- *(deps)* Update docker.io/traefik docker tag to v3.8.0 ([3115d69](https://github.com/mendersoftware/mender-helm/commit/3115d69910db5f8898378131146eb9c2f84339b7)) by @renovate-ring-mendersoftware[bot]
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [ME-743](https://northerntech.atlassian.net/browse/ME-743) |
+
+
 ## mender-8.5.3 - 2026-11-11
 
 
@@ -1351,6 +1376,25 @@
 
 
 # Changelog
+
+## [8.6.0](https://github.com/mendersoftware/mender-helm/compare/mender-8.5.4...mender-8.6.0) (2026-11-30)
+
+
+### Features
+
+* add useradm.insecure_disable_email_verification ([b484dd9](https://github.com/mendersoftware/mender-helm/commit/b484dd967ac15348e9465d2ab7e53c344badf3bf))
+* add useradm.insecure_disable_email_verification ([8008866](https://github.com/mendersoftware/mender-helm/commit/8008866f100f6b6ee3d2119c4f4985fb476dac4e))
+* enable iot-manager audit logging ([929e96b](https://github.com/mendersoftware/mender-helm/commit/929e96bc32b4cf49f093e5bfa357ffc470d00adc))
+* enable iot-manager audit logging ([93f1631](https://github.com/mendersoftware/mender-helm/commit/93f16319e6a9bbddd1b0cc675a2cea875e422d81))
+
+
+### Bug Fixes
+
+* bump built-in MongoDB to 8.0.38 ([c8f59df](https://github.com/mendersoftware/mender-helm/commit/c8f59df86dc0c466d2f5ed4879d4f5afff649fee))
+* bump built-in MongoDB to 8.0.38 ([5f58f4d](https://github.com/mendersoftware/mender-helm/commit/5f58f4d43ea504a030ecfeda6618e101e159dc4e))
+* **deps:** update docker.io/traefik docker tag to v3.8.0 ([d19e526](https://github.com/mendersoftware/mender-helm/commit/d19e5262b3f82e615d9967162a73ec31eaaef806))
+* **deps:** update docker.io/traefik docker tag to v3.8.0 ([3115d69](https://github.com/mendersoftware/mender-helm/commit/3115d69910db5f8898378131146eb9c2f84339b7))
+* keep generated useradm and device-auth keys on upgrade ([f1641e8](https://github.com/mendersoftware/mender-helm/commit/f1641e86c46296510616ea087a17cb38d078bc01))
 
 ## [8.5.4](https://github.com/mendersoftware/mender-helm/compare/mender-8.5.3...mender-8.5.4) (2026-11-16)
 
