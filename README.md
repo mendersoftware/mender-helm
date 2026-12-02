@@ -402,8 +402,8 @@ The following table lists the parameters for the `device-auth` component and the
 | `device_auth.pdb.maxUnavailable` | PodDistruptionBudget maxUnavailable | `nil` |
 | `device_auth.priorityClassName` | Optional pre-existing priorityClassName to be assigned to the resource | `nil` |
 | `device_auth.certs` | certificate management | `nil` |
-| `device_auth.certs.key` | Private key in PEM format | `nil` |
-| `device_auth.certs.existingSecret` | Preexisting secret containing the private key (key `private.pem`) | `nil` |
+| `device_auth.certs.key` | Private key in PEM format. When unset, a key is generated on install and kept on upgrades. With `helm template` or Argo CD the key changes on every render: set this value or `existingSecret` | `nil` |
+| `device_auth.certs.existingSecret` | Preexisting secret containing the signing key (key `private.pem`). Recommended for production. For key rotation, add a verification-only key `private-fallback.pem` and set `DEVICEAUTH_SERVER_FALLBACK_PRIV_KEY_PATH` via `customEnvs`, see https://docs.mender.io/server-installation/overview/certificates-and-keys#service-keys | `nil` |
 | `device_auth.migrationRestartPolicy` | Migration job: restartPolicy option | `Never` |
 | `device_auth.migrationResources` | Migration job: optional K8s resources. If not specified, uses the deployment resources | `nil` |
 | `device_auth.updateStrategy` | The strategy to use to update existing pods | `nil` |
@@ -603,6 +603,7 @@ The following table lists the parameters for the `useradm` component and their d
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `useradm.enabled` | Enable the component | `true` |
 | `useradm.automigrate` | Enable automatic database migrations at service start up | `false` |
+| `useradm.insecure_disable_email_verification` | Enterprise only, from Mender Server 5.0: set to `true` to stop requiring users to verify their e-mail address before managing other users. Insecure: the server no longer checks that users own their e-mail address. Any other value keeps the verification enabled. Sets `USERADM_INSECURE_DISABLE_EMAIL_VERIFICATION` | `false` |
 | `useradm.image.registry` | Docker image registry | `registry.mender.io` if `global.enterprise` is true, else `docker.io` |
 | `useradm.image.repository` | Docker image repository | `mendersoftware/useradm-enterprise` if `global.enterprise` is true, else `mendersoftware/useradm` |
 | `useradm.image.tag` | Docker image tag | `nil` |
@@ -650,8 +651,8 @@ The following table lists the parameters for the `useradm` component and their d
 | `useradm.pdb.maxUnavailable` | PodDistruptionBudget maxUnavailable | `nil` |
 | `useradm.priorityClassName` | Optional pre-existing priorityClassName to be assigned to the resource | `nil` |
 | `useradm.certs` | certificate management | `nil` |
-| `useradm.certs.key` | Private key in PEM format | `nil` |
-| `useradm.certs.existingSecret` | Preexisting secret containing the private key (key `private.pem`) | `nil` |
+| `useradm.certs.key` | Private key in PEM format. When unset, a key is generated on install and kept on upgrades. With `helm template` or Argo CD the key changes on every render: set this value or `existingSecret` | `nil` |
+| `useradm.certs.existingSecret` | Preexisting secret containing the signing key (key `private.pem`). Recommended for production. For key rotation, add a verification-only key `private-fallback.pem` and set `USERADM_SERVER_FALLBACK_PRIV_KEY_PATH` via `customEnvs`, see https://docs.mender.io/server-installation/overview/certificates-and-keys#service-keys | `nil` |
 | `useradm.migrationRestartPolicy` | Migration job: restartPolicy option | `Never` |
 | `useradm.migrationResources` | Migration job: optional K8s resources. If not specified, uses the deployment resources | `nil` |
 | `useradm.updateStrategy` | The strategy to use to update existing pods | `nil` |
@@ -1117,7 +1118,7 @@ The following table lists the parameters for the `mongodb` component and their d
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `mongodb.enabled` | Enable the component | `true` |
 | `mongodb.image.repository` | Docker image repository | `mongo` |
-| `mongodb.image.tag` | Docker image tag | `8.0.13 |
+| `mongodb.image.tag` | Docker image tag | `8.0.38` |
 | `mongodb.image.pullPolicy` | Docker image pull policy | `IfNotPresent` |
 | `mongodb.imagePullSecrets` | List of pre-existing secrets, with the format of `- name: my-secret` | `nil` |
 | `mongodb.auth.enabled` | Whether to enable the authentication  | `true` |
