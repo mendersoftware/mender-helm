@@ -65,9 +65,9 @@ workflows:
     repository: mender-server-enterprise
 gui:
   image:
-    tag: "v5.0.0-saas.4"
-    registry: registry.mender.io
-    repository: mender-server-enterprise
+    tag: "main@sha256:34b1a16def8f9ce6a853153394d25838a3330f5212c13d21f3c345ed95ac19e2"
+    registry: docker.io
+    repository: mendersoftware
 admin_panel:
   image:
     tag: v5.0.0-saas.4
