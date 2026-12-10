@@ -1377,6 +1377,14 @@
 
 # Changelog
 
+## [8.6.1](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.0...mender-8.6.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update redis docker tag to v8.10.4 ([b3d55a5](https://github.com/mendersoftware/mender-helm/commit/b3d55a5ce09c5c78744fec111f4ee8f4ba9c0699))
+* **deps:** update redis docker tag to v8.10.4 ([a186f14](https://github.com/mendersoftware/mender-helm/commit/a186f14095758a573653a06ea31e77efc8a9aec3))
+
 ## [8.6.0](https://github.com/mendersoftware/mender-helm/compare/mender-8.5.4...mender-8.6.0) (2026-11-30)
 
 
