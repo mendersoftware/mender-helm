@@ -1,80 +1,80 @@
 auditlogs:
   image:
-    tag: main@sha256:48074f5f28a16380f4461209b600a3f2c9f2870722c65804a6eeed2da32128fb
+    tag: main@sha256:1fb17eb20fe6df92d35895eabd7e71c90a4575cdc6423eb5e882b33e7e690e8e
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 deployments:
   image:
-    tag: main@sha256:f52676eacc5baa8b8ee365084809acd0af87ef4513930dcc41166a9f4ddaa868
+    tag: main@sha256:aa7b39b4096dcb6d62eb9d341567e84e8158deed3ddcb7d04e3feb204ce33ab3
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 inventory:
   image:
-    tag: main@sha256:f874f6bb0347fb2680884dd4783e7cf91b514911c02905e63888669bf5676e4a
+    tag: main@sha256:2bc25a4b7a4b6db9d5c17329f91cf2666813e426abb8504fd1c43f3d1d23f88a
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 create_artifact_worker:
   image:
-    tag: main@sha256:e502b524d0321299376a52bd144dffdd6278ddc225f9ff50ea32b5a833fcf404
+    tag: main@sha256:dfa15bd914d96f3d8917c98682a3f0879e4f2eb283f89b09f2cd5e3e7c078446
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 generate_delta_worker:
   image:
-    tag: main@sha256:1fd97066547ce7469959d888a637699d48a239689f42924c8056c863858afd43
+    tag: main@sha256:4e86649405a57e9b61a32fc138b8e3d16fea24f420e05aaeb14f67ecce6f6b3f
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 deviceconnect:
   image:
-    tag: main@sha256:f62647ab790f470b54aa3503ab8aab8d56b1b63d8763d4351bdd3935f440d02b
+    tag: main@sha256:d204fc22daaeb65fcb5d70ae8407ad6c94d519b70b59c8ea6aff2375b7fd3d85
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 device_auth:
   image:
-    tag: main@sha256:6010341c41385967a4ee46fd24383864ef5d2f5060040e3e0deadf0f0f8593a9
+    tag: main@sha256:e994da2044b4c8d466614b14746e5036566ca76bdb6fc3543cae23aaf15bccb2
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 tenantadm:
   image:
-    tag: main@sha256:c1df3ccc86cb437fb7db15d8bed0c5aab17ca53d2cb7dd59c21a5d3ce720b342
+    tag: main@sha256:fac877c803890d6556a9373893f399ab53040fda042e1e01d6153480fc18ddc2
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 devicemonitor:
   image:
-    tag: main@sha256:3f7dc48863e2c0f729460fc89ae191c4459b0f0a1bc8c2ca02e875f95ed71919
+    tag: main@sha256:66a94d8e3f035dde5594f9d6803c39caa2b46b4a5eed0854a226600b22f1ddf7
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 useradm:
   image:
-    tag: main@sha256:1ab30f592858e35a50170f46ff2410eef7c178f0c67912d8c54bc46ac7640839
+    tag: main@sha256:7606abdbe70238f8fb5e9b41b7f02e76905815130dbfe971bd230aa565cc56cd
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 deviceconfig:
   image:
-    tag: main@sha256:a45a5dbbfe4904ff994b058bc9130086e94fcd07f53c554a8e6d11b540a8a046
+    tag: main@sha256:06bc8e289a9f98595216c454239e15135f4c2d7188a79d1923dd47b1cd6e71a9
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 iot_manager:
   image:
-    tag: main@sha256:9228ce676496ff828640745fee4b43b34e80267b38e428defe931f6e42956983
+    tag: main@sha256:2dd47cc6d51663550b936c51327dc25886a7b8ee3a20781ff1cdc08f3d34295f
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 workflows:
   image:
-    tag: main@sha256:97557157cbe10266fc2d103d87b1608453594b73e653a20e75706eb2ec57dc94
+    tag: main@sha256:d5a68885b6368e20d4639bb2161bae33bdbce48be7d5d06b8885372212cb350d
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 gui:
   image:
-    tag: "main@sha256:bbc3d37a15a429cb2a549ea4d045908e64556cf94561110c90ef77bc83594327"
+    tag: "main@sha256:522f603293e7e9320bda01872a73f406e15eb1c4f8cdde11be5bd189edb7c8f5"
     registry: registry.mender.io
     repository: mender-server-enterprise
 admin_panel:
   image:
-    tag: main@sha256:127c8762c4de2b439c878d8f7a66df9ff8c5951ad841548b9ef703298d967034
+    tag: main@sha256:dca1e6513fd15d23f599b2ffdf389e707f3bb9d39e9131e60afc41806d505980
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
 admin_panel_gui:
   image:
-    tag: main@sha256:004f3c76457ff2076b3c7adb4f5d4e52d5822a590792492fa13d5c7c879e878c
+    tag: main@sha256:46540453e2181a6674b8294c028260e868b2dc8e1760bf038a4ef816edf2955c
     registry: 017659451055.dkr.ecr.eu-central-1.amazonaws.com
     repository: mender-server-enterprise
