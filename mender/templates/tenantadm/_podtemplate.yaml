@@ -89,7 +89,7 @@ spec:
     - name: TENANTADM_MIDDLEWARE
       value: {{ .dot.Values.tenantadm.env.TENANTADM_MIDDLEWARE | quote }}
     - name: TENANTADM_SERVER_PRIV_KEY_PATH
-      value: {{ .dot.Values.tenantadm.env.TENANTADM_SERVER_PRIV_KEY_PATH | quote }}
+      value: {{ .dot.Values.tenantadm.env.TENANTADM_SERVER_PRIV_KEY_PATH | default "/etc/tenantadm/rsa/private.pem" | quote }}
     - name: TENANTADM_DEPLOYMENTS_ADDR
       value: {{ printf "http://%s:%v" .dot.Values.deployments.service.name .dot.Values.deployments.service.port | quote }}
     - name: TENANTADM_DEVICEAUTH_ADDR

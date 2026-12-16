@@ -467,6 +467,7 @@ device_auth:
     DEVICEAUTH_REDIS_DB: "1"
     DEVICEAUTH_REDIS_TIMEOUT_SEC: "1"
     DEVICEAUTH_REDIS_LIMITS_EXPIRE_SEC: "3600"
+    DEVICEAUTH_SERVER_PRIV_KEY_PATH: /etc/deviceauth/rsa/private.pem
   podSecurityContext:
     enabled: false
     runAsNonRoot: true
@@ -922,6 +923,7 @@ useradm:
     USERADM_REDIS_TIMEOUT_SEC: "1"
     USERADM_REDIS_LIMITS_EXPIRE_SEC: "3600"
     USERADM_TOTP_ISSUER: Mender
+    USERADM_SERVER_PRIV_KEY_PATH: /etc/useradm/rsa/private.pem
   podSecurityContext:
     enabled: false
     runAsNonRoot: true
