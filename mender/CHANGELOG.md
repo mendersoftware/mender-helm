@@ -1377,6 +1377,14 @@
 
 # Changelog
 
+## [8.6.2](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.1...mender-8.6.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* make useradm and device-auth signing key path configurable ([fbc1f34](https://github.com/mendersoftware/mender-helm/commit/fbc1f34b3369c45f20bac7b7f121cc148df52a5e))
+* make useradm and device-auth signing key path configurable ([a23e975](https://github.com/mendersoftware/mender-helm/commit/a23e975de8bdea236076f5c70e0832aa258cb015))
+
 ## [8.6.1](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.0...mender-8.6.1) (2026-12-07)
 
 
