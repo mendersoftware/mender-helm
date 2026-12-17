@@ -70,3 +70,27 @@ or Argo CD.
    https://docs.mender.io/server-installation/production-installation-with-kubernetes/mender-server#service-keys
 
 {{- end }}
+
+{{- $dupKeys := list }}
+{{- range $name, $var := dict "useradm" "USERADM_SERVER_PRIV_KEY_PATH" "device_auth" "DEVICEAUTH_SERVER_PRIV_KEY_PATH" "tenantadm" "TENANTADM_SERVER_PRIV_KEY_PATH" }}
+{{- range (merge (deepCopy (index $.Values $name)) (deepCopy (default (dict) $.Values.default))).customEnvs }}
+{{- if eq (toString .name) $var }}
+{{- $dupKeys = append $dupKeys (printf "%s (set %s.env.%s)" $var $name $var) }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if $dupKeys }}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  ⚠️  ⚠️   WARNING: SIGNING KEY PATH SET IN customEnvs   ⚠️  ⚠️  ⚠️
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{{ range $dupKeys }}
+  ❌ {{ . }}
+{{- end }}
+
+The chart already sets these variables. The customEnvs entry renders a
+duplicate that helm upgrade drops, so the service may keep using the
+default key path. Move the value to the env setting above and remove it
+from customEnvs. The first upgrade after the move can drop the variable:
+run helm upgrade twice, or once with --force.
+
+{{- end }}

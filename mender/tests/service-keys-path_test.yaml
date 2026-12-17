@@ -1,0 +1,72 @@
+suite: signing key path override
+templates:
+  - templates/useradm/deployment.yaml
+  - templates/device-auth/deployment.yaml
+  - templates/tenantadm/deployment.yaml
+tests:
+  - it: useradm defaults the signing key path
+    template: templates/useradm/deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].env[?(@.name=="USERADM_SERVER_PRIV_KEY_PATH")].value
+          value: /etc/useradm/rsa/private.pem
+
+  - it: useradm signing key path is set once from useradm.env
+    template: templates/useradm/deployment.yaml
+    set:
+      useradm.env.USERADM_SERVER_PRIV_KEY_PATH: /etc/useradm/rsa/private.v2.pem
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].env[?(@.name=="USERADM_SERVER_PRIV_KEY_PATH")].value
+          value: /etc/useradm/rsa/private.v2.pem
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: USERADM_SERVER_PRIV_KEY_PATH
+            value: /etc/useradm/rsa/private.pem
+
+  - it: device-auth defaults the signing key path
+    template: templates/device-auth/deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].env[?(@.name=="DEVICEAUTH_SERVER_PRIV_KEY_PATH")].value
+          value: /etc/deviceauth/rsa/private.pem
+
+  - it: device-auth signing key path is set once from device_auth.env
+    template: templates/device-auth/deployment.yaml
+    set:
+      device_auth.env.DEVICEAUTH_SERVER_PRIV_KEY_PATH: /etc/deviceauth/rsa/private.v2.pem
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].env[?(@.name=="DEVICEAUTH_SERVER_PRIV_KEY_PATH")].value
+          value: /etc/deviceauth/rsa/private.v2.pem
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: DEVICEAUTH_SERVER_PRIV_KEY_PATH
+            value: /etc/deviceauth/rsa/private.pem
+
+  - it: tenantadm defaults the signing key path when the value is emptied
+    template: templates/tenantadm/deployment.yaml
+    set:
+      global.enterprise: true
+      tenantadm.env.TENANTADM_SERVER_PRIV_KEY_PATH: ""
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].env[?(@.name=="TENANTADM_SERVER_PRIV_KEY_PATH")].value
+          value: /etc/tenantadm/rsa/private.pem
+
+  - it: tenantadm signing key path is set once from tenantadm.env
+    template: templates/tenantadm/deployment.yaml
+    set:
+      global.enterprise: true
+      tenantadm.env.TENANTADM_SERVER_PRIV_KEY_PATH: /etc/tenantadm/rsa/private.v2.pem
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].env[?(@.name=="TENANTADM_SERVER_PRIV_KEY_PATH")].value
+          value: /etc/tenantadm/rsa/private.v2.pem
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: TENANTADM_SERVER_PRIV_KEY_PATH
+            value: /etc/tenantadm/rsa/private.pem
