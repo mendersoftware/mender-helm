@@ -1,0 +1,46 @@
+suite: tenantadm volumes
+templates:
+  - templates/tenantadm/deployment.yaml
+set:
+  global.enterprise: true
+tests:
+  - it: renders no volumes by default
+    asserts:
+      - notExists:
+          path: spec.template.spec.volumes
+      - notExists:
+          path: spec.template.spec.containers[0].volumeMounts
+
+  - it: ignores the removed certs values
+    set:
+      tenantadm.certs.existingSecret: my-secret
+    asserts:
+      - notExists:
+          path: spec.template.spec.volumes
+      - notExists:
+          path: spec.template.spec.containers[0].volumeMounts
+
+  - it: renders mountSecrets without certs
+    set:
+      tenantadm.mountSecrets:
+        volumeMounts:
+          - name: creds
+            mountPath: /etc/creds
+            readOnly: true
+        volumes:
+          - name: creds
+            secret:
+              secretName: creds
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes
+          value:
+            - name: creds
+              secret:
+                secretName: creds
+      - equal:
+          path: spec.template.spec.containers[0].volumeMounts
+          value:
+            - name: creds
+              mountPath: /etc/creds
+              readOnly: true

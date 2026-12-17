@@ -38,15 +38,6 @@ tests:
       - matchRegexRaw:
           pattern: "DEVICEAUTH_SERVER_PRIV_KEY_PATH \\(set device_auth\\.env\\.DEVICEAUTH_SERVER_PRIV_KEY_PATH\\)"
 
-  - it: warns for tenantadm customEnvs
-    set:
-      tenantadm.customEnvs:
-        - name: TENANTADM_SERVER_PRIV_KEY_PATH
-          value: /etc/tenantadm/rsa/private.v2.pem
-    asserts:
-      - matchRegexRaw:
-          pattern: "TENANTADM_SERVER_PRIV_KEY_PATH \\(set tenantadm\\.env\\.TENANTADM_SERVER_PRIV_KEY_PATH\\)"
-
   - it: warns for both services from default.customEnvs
     set:
       default.customEnvs:

@@ -72,7 +72,7 @@ or Argo CD.
 {{- end }}
 
 {{- $dupKeys := list }}
-{{- range $name, $var := dict "useradm" "USERADM_SERVER_PRIV_KEY_PATH" "device_auth" "DEVICEAUTH_SERVER_PRIV_KEY_PATH" "tenantadm" "TENANTADM_SERVER_PRIV_KEY_PATH" }}
+{{- range $name, $var := dict "useradm" "USERADM_SERVER_PRIV_KEY_PATH" "device_auth" "DEVICEAUTH_SERVER_PRIV_KEY_PATH" }}
 {{- range (merge (deepCopy (index $.Values $name)) (deepCopy (default (dict) $.Values.default))).customEnvs }}
 {{- if eq (toString .name) $var }}
 {{- $dupKeys = append $dupKeys (printf "%s (set %s.env.%s)" $var $name $var) }}
