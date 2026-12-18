@@ -552,7 +552,6 @@ The following table lists the parameters for the `tenantadm` component and their
 | `tenantadm.service.port` | Port for the service | `8080` |
 | `tenantadm.service.nodePort` | Node port for the service | `nil` |
 | `tenantadm.env.TENANTADM_MIDDLEWARE` | Set the TENANTADM_MIDDLEWARE variable | `prod` |
-| `tenantadm.env.TENANTADM_SERVER_PRIV_KEY_PATH` | Path of the signing key inside the container. Do not set it via `customEnvs`, the duplicate is dropped on `helm upgrade` | `/etc/tenantadm/rsa/private.pem` |
 | `tenantadm.env.TENANTADM_RECAPTCHA_URL_VERIFY` | Set the TENANTADM_RECAPTCHA_URL_VERIFY variable | `https://www.google.com/recaptcha/api/siteverify` |
 | `tenantadm.env.TENANTADM_DEFAULT_API_LIMITS` | Set the TENANTADM_DEFAULT_API_LIMITS variable, defining the default rate limits | see below for the default values |
 | `tenantadm.podSecurityContext.enabled` | Enable [security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) | `false` |
@@ -571,9 +570,6 @@ The following table lists the parameters for the `tenantadm` component and their
 | `tenantadm.pdb.minAvailable` | PodDistruptionBudget minAvailable | `nil` |
 | `tenantadm.pdb.maxUnavailable` | PodDistruptionBudget maxUnavailable | `nil` |
 | `tenantadm.priorityClassName` | Optional pre-existing priorityClassName to be assigned to the resource | `nil` |
-| `tenantadm.certs` | certificate management | `nil` |
-| `tenantadm.certs.key` | Private key in PEM format | `nil` |
-| `tenantadm.certs.existingSecret` | Preexisting secret containing the private key (key `private.pem`) | `nil` |
 | `tenantadm.migrationRestartPolicy` | Migration job: restartPolicy option | `Never` |
 | `tenantadm.migrationResources` | Migration job: optional K8s resources. If not specified, uses the deployment resources | `nil` |
 | `tenantadm.migrationArgs` | Migration job: optional migration args (list). | `["migrate"]` |

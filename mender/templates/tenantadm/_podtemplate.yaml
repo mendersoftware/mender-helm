@@ -71,16 +71,9 @@ spec:
       periodSeconds: 5
     {{- end }}
 
-    {{- if and (not .migration)
-      .dot.Values.tenantadm.certs
-      (or .dot.Values.tenantadm.certs.key
-          .dot.Values.tenantadm.certs.existingSecret)
-      }}
-    volumeMounts:
-    - name: rsa
-      mountPath: "/etc/tenantadm/rsa/"
-      readOnly: true
+    {{- if not .migration }}
     {{- with .dot.Values.tenantadm.mountSecrets }}
+    volumeMounts:
     {{- toYaml .volumeMounts | nindent 4 }}
     {{- end }}
     {{- end }}
@@ -88,8 +81,6 @@ spec:
     env:
     - name: TENANTADM_MIDDLEWARE
       value: {{ .dot.Values.tenantadm.env.TENANTADM_MIDDLEWARE | quote }}
-    - name: TENANTADM_SERVER_PRIV_KEY_PATH
-      value: {{ .dot.Values.tenantadm.env.TENANTADM_SERVER_PRIV_KEY_PATH | default "/etc/tenantadm/rsa/private.pem" | quote }}
     - name: TENANTADM_DEPLOYMENTS_ADDR
       value: {{ printf "http://%s:%v" .dot.Values.deployments.service.name .dot.Values.deployments.service.port | quote }}
     - name: TENANTADM_DEVICEAUTH_ADDR
@@ -126,22 +117,9 @@ spec:
   nodeSelector: {{ toYaml . | nindent 4 }}
   {{- end }}
 
-  {{- if and (not .migration)
-    .dot.Values.tenantadm.certs
-    (or .dot.Values.tenantadm.certs.key
-        .dot.Values.tenantadm.certs.existingSecret)
-    }}
-  volumes:
-  - name: rsa
-    secret:
-      {{- with .dot.Values.tenantadm.certs }}
-      {{- if .existingSecret }}
-      secretName: {{ .existingSecret }}
-      {{- else }}
-      secretName: rsa-tenantadm
-      {{- end }}
-      {{- end }}
+  {{- if not .migration }}
   {{- with .dot.Values.tenantadm.mountSecrets }}
+  volumes:
   {{- toYaml .volumes | nindent 2 }}
   {{- end }}
   {{- end }}
