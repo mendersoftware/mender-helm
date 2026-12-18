@@ -1377,6 +1377,14 @@
 
 # Changelog
 
+## [8.6.3](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.2...mender-8.6.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* remove unused tenantadm signing key ([261b985](https://github.com/mendersoftware/mender-helm/commit/261b9852046ace77fa468a94b1c1db692e33ab9c))
+* remove unused tenantadm signing key ([aac301d](https://github.com/mendersoftware/mender-helm/commit/aac301d5f5896b10ef24d3000ea89b933f4569af))
+
 ## [8.6.2](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.1...mender-8.6.2) (2026-12-17)
 
 
