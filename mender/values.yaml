@@ -158,7 +158,7 @@ mongodb:
   enabled: true
   image:
     repository: mongo
-    tag: "8.0.38"
+    tag: "8.0.40"
     pullPolicy: IfNotPresent
   imagePullSecrets: []
   # - name: secret1
@@ -1679,7 +1679,7 @@ redis:
 
   image:
     repository: redis
-    tag: "8.10.4-alpine"
+    tag: "8.10.5-alpine"
     pullPolicy: IfNotPresent
   imagePullSecrets: []
   # - name: secret1
