@@ -1,4 +1,12 @@
 ---
+## mender-8.6.4 - 2026-12-22
+
+
+### Dependency updates
+
+- *(deps)* Update docker.io/traefik docker tag to v3.8.3 ([eb30cf3](https://github.com/mendersoftware/mender-helm/commit/eb30cf349ca8a55605d3f2cfb2df7b95a872c7c2)) by @renovate-ring-mendersoftware[bot]
+- *(deps)* Update infrastructure-deps ([c195d5e](https://github.com/mendersoftware/mender-helm/commit/c195d5ef3238c0a3def4ef928b20beb1d724b3e4)) by @renovate-ring-mendersoftware[bot]
+
 ## mender-8.6.0 - 2026-11-30
 
 
@@ -1376,6 +1384,16 @@
 
 
 # Changelog
+
+## [8.6.4](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.3...mender-8.6.4) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/traefik docker tag to v3.8.3 ([a03bed6](https://github.com/mendersoftware/mender-helm/commit/a03bed6f842fff3bdaf33f5805820e3f2090a39e))
+* **deps:** update docker.io/traefik docker tag to v3.8.3 ([eb30cf3](https://github.com/mendersoftware/mender-helm/commit/eb30cf349ca8a55605d3f2cfb2df7b95a872c7c2))
+* **deps:** update infrastructure-deps ([c195d5e](https://github.com/mendersoftware/mender-helm/commit/c195d5ef3238c0a3def4ef928b20beb1d724b3e4))
+* **deps:** update infrastructure-deps (patch) ([6499d76](https://github.com/mendersoftware/mender-helm/commit/6499d766be072e4d194ec4bace255303182f3c0f))
 
 ## [8.6.3](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.2...mender-8.6.3) (2026-12-18)
 
