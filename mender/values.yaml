@@ -761,6 +761,11 @@ inventory:
     # successThreshold: 2
     # failureThreshold: 6
 
+  lifecycle:
+    preStop:
+      sleep:
+        seconds: 10
+
 tenantadm:
   enabled: true
   podAnnotations: {}
