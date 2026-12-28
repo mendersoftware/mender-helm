@@ -1,4 +1,24 @@
 ---
+## mender-8.7.0 - 2026-12-28
+
+
+### New features
+
+- Add preStop sleep to inventory ([MC-9151](https://northerntech.atlassian.net/browse/MC-9151)) ([363776d](https://github.com/mendersoftware/mender-helm/commit/363776da8075279638efe467f23d792198adbf1d)) by @oldgiova
+
+### Dependency updates
+
+- *(deps)* Update docker.io/traefik docker tag to v3.8.3 ([eb30cf3](https://github.com/mendersoftware/mender-helm/commit/eb30cf349ca8a55605d3f2cfb2df7b95a872c7c2)) by @renovate-ring-mendersoftware[bot]
+- *(deps)* Update infrastructure-deps ([c195d5e](https://github.com/mendersoftware/mender-helm/commit/c195d5ef3238c0a3def4ef928b20beb1d724b3e4)) by @renovate-ring-mendersoftware[bot]
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [MC-9151](https://northerntech.atlassian.net/browse/MC-9151) |
+
+
 ## mender-8.6.0 - 2026-11-30
 
 
@@ -1376,6 +1396,45 @@
 
 
 # Changelog
+
+## [8.7.0](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.3...mender-8.7.0) (2026-12-28)
+
+
+### Features
+
+* add preStop sleep to inventory ([363776d](https://github.com/mendersoftware/mender-helm/commit/363776da8075279638efe467f23d792198adbf1d))
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/traefik docker tag to v3.8.3 ([a03bed6](https://github.com/mendersoftware/mender-helm/commit/a03bed6f842fff3bdaf33f5805820e3f2090a39e))
+* **deps:** update docker.io/traefik docker tag to v3.8.3 ([eb30cf3](https://github.com/mendersoftware/mender-helm/commit/eb30cf349ca8a55605d3f2cfb2df7b95a872c7c2))
+* **deps:** update infrastructure-deps ([c195d5e](https://github.com/mendersoftware/mender-helm/commit/c195d5ef3238c0a3def4ef928b20beb1d724b3e4))
+* **deps:** update infrastructure-deps (patch) ([6499d76](https://github.com/mendersoftware/mender-helm/commit/6499d766be072e4d194ec4bace255303182f3c0f))
+
+## [8.6.3](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.2...mender-8.6.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* remove unused tenantadm signing key ([261b985](https://github.com/mendersoftware/mender-helm/commit/261b9852046ace77fa468a94b1c1db692e33ab9c))
+* remove unused tenantadm signing key ([aac301d](https://github.com/mendersoftware/mender-helm/commit/aac301d5f5896b10ef24d3000ea89b933f4569af))
+
+## [8.6.2](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.1...mender-8.6.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* make useradm and device-auth signing key path configurable ([fbc1f34](https://github.com/mendersoftware/mender-helm/commit/fbc1f34b3369c45f20bac7b7f121cc148df52a5e))
+* make useradm and device-auth signing key path configurable ([a23e975](https://github.com/mendersoftware/mender-helm/commit/a23e975de8bdea236076f5c70e0832aa258cb015))
+
+## [8.6.1](https://github.com/mendersoftware/mender-helm/compare/mender-8.6.0...mender-8.6.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update redis docker tag to v8.10.4 ([b3d55a5](https://github.com/mendersoftware/mender-helm/commit/b3d55a5ce09c5c78744fec111f4ee8f4ba9c0699))
+* **deps:** update redis docker tag to v8.10.4 ([a186f14](https://github.com/mendersoftware/mender-helm/commit/a186f14095758a573653a06ea31e77efc8a9aec3))
 
 ## [8.6.0](https://github.com/mendersoftware/mender-helm/compare/mender-8.5.4...mender-8.6.0) (2026-11-30)
 
