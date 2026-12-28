@@ -1,0 +1,27 @@
+suite: test inventory lifecycle
+templates:
+  - templates/inventory/deployment.yaml
+  - templates/inventory/job.yaml
+tests:
+  - it: should render preStop sleep from defaults
+    template: templates/inventory/deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].lifecycle.preStop.sleep.seconds
+          value: 10
+
+  - it: should not render lifecycle when inventory.lifecycle is null
+    template: templates/inventory/deployment.yaml
+    set:
+      inventory.lifecycle: ~
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].lifecycle
+
+  - it: should not render lifecycle on the migration job
+    template: templates/inventory/job.yaml
+    set:
+      dbmigration.enable: true
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].lifecycle

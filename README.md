@@ -385,6 +385,7 @@ The following table lists the parameters for the `device-auth` component and the
 | `device_auth.env.DEVICEAUTH_REDIS_LIMITS_EXPIRE_SEC` | Set the DEVICEAUTH_REDIS_LIMITS_EXPIRE_SEC variable | `3600` |
 | `device_auth.env.DEVICEAUTH_REDIS_DB` | Set the DEVICEAUTH_REDIS_DB variable **[Deprecated from 3.7.0]** | `1` |
 | `device_auth.env.DEVICEAUTH_REDIS_TIMEOUT_SEC` | Set the DEVICEAUTH_REDIS_TIMEOUT_SEC variable **[Deprecated from 3.7.0]** | `1` |
+| `device_auth.env.DEVICEAUTH_SERVER_PRIV_KEY_PATH` | Path of the signing key inside the container. Do not set it via `customEnvs`, the duplicate is dropped on `helm upgrade` | `/etc/deviceauth/rsa/private.pem` |
 | `device_auth.podSecurityContext.enabled` | Enable [security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) | `false` |
 | `device_auth.podSecurityContext.runAsNonRoot` | Run as non-root user | `true` |
 | `device_auth.podSecurityContext.runAsUser` | User ID for the pod | `65534` |
@@ -521,6 +522,7 @@ The following table lists the parameters for the `inventory` component and their
 | `inventory.probesOverrides.timeoutSeconds` | Override the `timeoutSeconds` for every Readiness and Liveness probes. | `nil` |
 | `inventory.probesOverrides.failureThreshold` | Override the `failureThreshold` for every Readiness and Liveness probes. | `nil` |
 | `inventory.minReadySeconds` | Wait before considering the new pod available | `nil` |
+| `inventory.lifecycle` | Container [lifecycle](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) hooks. Default preStop sleep lets the Service stop routing to the pod before SIGTERM. | `{"preStop":{"sleep":{"seconds":10}}}` |
 
 ### Parameters: tenantadm
 
@@ -551,7 +553,6 @@ The following table lists the parameters for the `tenantadm` component and their
 | `tenantadm.service.port` | Port for the service | `8080` |
 | `tenantadm.service.nodePort` | Node port for the service | `nil` |
 | `tenantadm.env.TENANTADM_MIDDLEWARE` | Set the TENANTADM_MIDDLEWARE variable | `prod` |
-| `tenantadm.env.TENANTADM_SERVER_PRIV_KEY_PATH` | Set the TENANTADM_SERVER_PRIV_KEY_PATH variable | `/etc/tenantadm/rsa/private.pem` |
 | `tenantadm.env.TENANTADM_RECAPTCHA_URL_VERIFY` | Set the TENANTADM_RECAPTCHA_URL_VERIFY variable | `https://www.google.com/recaptcha/api/siteverify` |
 | `tenantadm.env.TENANTADM_DEFAULT_API_LIMITS` | Set the TENANTADM_DEFAULT_API_LIMITS variable, defining the default rate limits | see below for the default values |
 | `tenantadm.podSecurityContext.enabled` | Enable [security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) | `false` |
@@ -570,9 +571,6 @@ The following table lists the parameters for the `tenantadm` component and their
 | `tenantadm.pdb.minAvailable` | PodDistruptionBudget minAvailable | `nil` |
 | `tenantadm.pdb.maxUnavailable` | PodDistruptionBudget maxUnavailable | `nil` |
 | `tenantadm.priorityClassName` | Optional pre-existing priorityClassName to be assigned to the resource | `nil` |
-| `tenantadm.certs` | certificate management | `nil` |
-| `tenantadm.certs.key` | Private key in PEM format | `nil` |
-| `tenantadm.certs.existingSecret` | Preexisting secret containing the private key (key `private.pem`) | `nil` |
 | `tenantadm.migrationRestartPolicy` | Migration job: restartPolicy option | `Never` |
 | `tenantadm.migrationResources` | Migration job: optional K8s resources. If not specified, uses the deployment resources | `nil` |
 | `tenantadm.migrationArgs` | Migration job: optional migration args (list). | `["migrate"]` |
@@ -633,6 +631,7 @@ The following table lists the parameters for the `useradm` component and their d
 | `useradm.env.USERADM_REDIS_LIMITS_EXPIRE_SEC` | Set the USERADM_REDIS_LIMITS_EXPIRE_SEC variable | `3600` |
 | `useradm.env.USERADM_REDIS_DB` | Set the USERADM_REDIS_DB variable **[Deprecated from 3.7.0]** | `2` |
 | `useradm.env.USERADM_REDIS_TIMEOUT_SEC` | Set the USERADM_REDIS_TIMEOUT_SEC variable **[Deprecated from 3.7.0]** | `1` |
+| `useradm.env.USERADM_SERVER_PRIV_KEY_PATH` | Path of the signing key inside the container. Do not set it via `customEnvs`, the duplicate is dropped on `helm upgrade` | `/etc/useradm/rsa/private.pem` |
 | `useradm.env.USERADM_TOTP_ISSUER` | Set the USERADM_TOTP_ISSUER variable | `Mender` |
 | `useradm.podSecurityContext.enabled` | Enable [security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) | `false` |
 | `useradm.podSecurityContext.runAsNonRoot` | Run as non-root user | `true` |
