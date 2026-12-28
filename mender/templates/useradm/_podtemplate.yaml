@@ -102,7 +102,7 @@ spec:
     - name: USERADM_BASE_URL
       value: {{ .dot.Values.global.url | quote }}
     - name: USERADM_SERVER_PRIV_KEY_PATH
-      value: /etc/useradm/rsa/private.pem
+      value: {{ .dot.Values.useradm.env.USERADM_SERVER_PRIV_KEY_PATH | default "/etc/useradm/rsa/private.pem" | quote }}
     {{- if and (.dot.Values.global.enterprise) (.dot.Values.tenantadm.enabled) }}
     - name: USERADM_HAVE_ADDONS
       value: "true"
