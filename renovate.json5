@@ -75,6 +75,12 @@
 
     // Infrastructure charts: patch bumps only, grouped. Minor and major upgrades of
     // these need a deliberate decision, so they stay off.
+    // Without separateMinorPatch the patch bump is hidden behind the disabled minor.
+    {
+      "matchManagers": ["helm-values", "helmv3"],
+      "matchPackageNames": ["mongo", "nats", "redis"],
+      "separateMinorPatch": true
+    },
     {
       "matchManagers": ["helm-values", "helmv3"],
       "matchPackageNames": ["mongo", "nats", "redis"],

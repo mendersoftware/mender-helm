@@ -75,6 +75,10 @@ spec:
         port: 8080
       failureThreshold: 36
       periodSeconds: 5
+    {{- with .dot.Values.inventory.lifecycle }}
+    lifecycle:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
     {{- end }}
 
     env:

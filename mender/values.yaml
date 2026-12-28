@@ -158,7 +158,7 @@ mongodb:
   enabled: true
   image:
     repository: mongo
-    tag: "8.0.38"
+    tag: "8.0.40"
     pullPolicy: IfNotPresent
   imagePullSecrets: []
   # - name: secret1
@@ -230,7 +230,7 @@ api_gateway:
   image:
     registry: docker.io
     repository: traefik
-    tag: v3.8.0
+    tag: v3.8.3
     imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   replicas: 1
@@ -467,6 +467,7 @@ device_auth:
     DEVICEAUTH_REDIS_DB: "1"
     DEVICEAUTH_REDIS_TIMEOUT_SEC: "1"
     DEVICEAUTH_REDIS_LIMITS_EXPIRE_SEC: "3600"
+    DEVICEAUTH_SERVER_PRIV_KEY_PATH: /etc/deviceauth/rsa/private.pem
   podSecurityContext:
     enabled: false
     runAsNonRoot: true
@@ -760,6 +761,11 @@ inventory:
     # successThreshold: 2
     # failureThreshold: 6
 
+  lifecycle:
+    preStop:
+      sleep:
+        seconds: 10
+
 tenantadm:
   enabled: true
   podAnnotations: {}
@@ -787,7 +793,6 @@ tenantadm:
   env:
     TENANTADM_DEFAULT_API_LIMITS: '{"management":{"bursts":[],"quota":{"max_calls":600,"interval_sec":60}},"devices":{"bursts":[{"action":"POST","uri":"/api/devices/v1/authentication","min_interval_sec":5},{"action":"GET","uri":"/api/devices/v1/deployments/device/deployments/next","min_interval_sec":5},{"action":"POST","uri":"/api/devices/v1/deployments/device/deployments/next","min_interval_sec":5},{"action":"POST","uri":"/api/devices/v2/deployments/device/deployments/next","min_interval_sec":5},{"action":"GET","uri":"/api/devices/v1/deviceconfig/configuration","min_interval_sec":5},{"action":"POST","uri":"/api/devices/v1/deviceconfig/configuration","min_interval_sec":5},{"action":"PATCH","uri":"/api/devices/v1/inventory/device/attributes","min_interval_sec":5},{"action":"PUT","uri":"/api/devices/v1/inventory/device/attributes","min_interval_sec":5},{"action":"POST","uri":"/api/devices/v1/devicemonitor/alert","min_interval_sec":5},{"action":"POST","uri":"/api/devices/v1/devicemonitor/config","min_interval_sec":5}],"quota":{"max_calls":60,"interval_sec":60}}}'
     TENANTADM_MIDDLEWARE: prod
-    TENANTADM_SERVER_PRIV_KEY_PATH: /etc/tenantadm/rsa/private.pem
     TENANTADM_RECAPTCHA_URL_VERIFY: https://www.google.com/recaptcha/api/siteverify
   podSecurityContext:
     enabled: false
@@ -922,6 +927,7 @@ useradm:
     USERADM_REDIS_TIMEOUT_SEC: "1"
     USERADM_REDIS_LIMITS_EXPIRE_SEC: "3600"
     USERADM_TOTP_ISSUER: Mender
+    USERADM_SERVER_PRIV_KEY_PATH: /etc/useradm/rsa/private.pem
   podSecurityContext:
     enabled: false
     runAsNonRoot: true
@@ -1678,7 +1684,7 @@ redis:
 
   image:
     repository: redis
-    tag: "8.10.3-alpine"
+    tag: "8.10.5-alpine"
     pullPolicy: IfNotPresent
   imagePullSecrets: []
   # - name: secret1
