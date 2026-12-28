@@ -522,6 +522,7 @@ The following table lists the parameters for the `inventory` component and their
 | `inventory.probesOverrides.timeoutSeconds` | Override the `timeoutSeconds` for every Readiness and Liveness probes. | `nil` |
 | `inventory.probesOverrides.failureThreshold` | Override the `failureThreshold` for every Readiness and Liveness probes. | `nil` |
 | `inventory.minReadySeconds` | Wait before considering the new pod available | `nil` |
+| `inventory.lifecycle` | Container [lifecycle](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) hooks. Default preStop sleep lets the Service stop routing to the pod before SIGTERM. | `{"preStop":{"sleep":{"seconds":10}}}` |
 
 ### Parameters: tenantadm
 
